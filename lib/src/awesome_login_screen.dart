@@ -41,16 +41,31 @@ class AwesomeLoginScreen extends StatelessWidget {
         child: Stack(
           alignment: Alignment.topCenter,
           children: [
-            // Logo
+            // Logo con esquinas redondeadas y sombra sutil
             SizedBox(
-              height: 160,
-              child: config.logo ??
-                  CircleAvatar(
-                    radius: 44,
-                    backgroundColor: config.primaryColor,
-                    child:
-                        Icon(Icons.lock, color: config.accentColor, size: 40),
-                  ),
+              height: 150,
+              child: config.logo != null
+                  ? Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(config.logoBorderRadius),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.16),
+                            blurRadius: 18,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(config.logoBorderRadius),
+                        child: config.logo!,
+                      ),
+                    )
+                  : CircleAvatar(
+                      radius: 44,
+                      backgroundColor: config.primaryColor,
+                      child: Icon(Icons.lock, color: config.accentColor, size: 40),
+                    ),
             ),
             // if (kDebugMode && config.showURL)
             //   SizedBox(

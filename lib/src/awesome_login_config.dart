@@ -4,6 +4,7 @@ import 'models/login_result.dart';
 /// Configuración pública para personalizar el paquete.
 class AwesomeLoginConfig {
   final Widget? logo;
+  final double logoBorderRadius;
   final Color backgroundColor;
   final Color primaryColor;
   final Color accentColor;
@@ -66,6 +67,7 @@ class AwesomeLoginConfig {
 
   const AwesomeLoginConfig({
     this.logo,
+    this.logoBorderRadius = 28.0,
     this.backgroundColor = const Color(0xFFF6F9FF),
     this.primaryColor = const Color(0xFF0D6EFD),
     this.accentColor = Colors.white,
@@ -115,6 +117,7 @@ class AwesomeLoginConfig {
   /// Convenience copyWith to tweak config in example/demo
   AwesomeLoginConfig copyWith({
     Widget? logo,
+    double? logoBorderRadius,
     Color? backgroundColor,
     Color? primaryColor,
     Color? accentColor,
@@ -156,6 +159,7 @@ class AwesomeLoginConfig {
   }) {
     return AwesomeLoginConfig(
       logo: logo ?? this.logo,
+      logoBorderRadius: logoBorderRadius ?? this.logoBorderRadius,
       backgroundColor: backgroundColor ?? this.backgroundColor,
       primaryColor: primaryColor ?? this.primaryColor,
       accentColor: accentColor ?? this.accentColor,
